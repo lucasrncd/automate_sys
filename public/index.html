@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Log Monitor Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app-container">
+    <header class="app-header">
+      <div class="logo">
+        <div class="pulse-indicator" id="status-indicator"></div>
+        <h1>Log Monitor Automation</h1>
+      </div>
+      <div class="actions">
+        <button id="download-btn" class="btn secondary">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+          Clean Report (CSV)
+        </button>
+      </div>
+    </header>
+
+    <main class="dashboard">
+      <aside class="sidebar">
+        <div class="card config-card">
+          <h2>Configuration</h2>
+          <form id="config-form">
+            <div class="form-group">
+              <label for="folderPath">Log Directory Path</label>
+              <div style="display: flex; gap: 0.5rem;">
+                <input type="text" id="folderPath" placeholder="C:\path\to\logs" required style="flex: 1;">
+                <button type="button" id="choose-folder-btn" class="btn secondary" style="padding: 0 0.5rem;" title="Choose Folder">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
+                </button>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="regexPatterns">Regex Patterns (comma separated)</label>
+              <input type="text" id="regexPatterns" placeholder="\[ERROR\], 404, Timeout" required>
+            </div>
+            <button type="submit" class="btn primary full-width">Update Config</button>
+          </form>
+        </div>
+
+        <div class="card control-card">
+          <h2>Watcher Control</h2>
+          <p id="status-text" class="status stopped">Status: Stopped</p>
+          <div class="toggle-container">
+            <button id="start-btn" class="btn start">Start Watcher</button>
+            <button id="stop-btn" class="btn stop" disabled>Stop Watcher</button>
+          </div>
+          <div style="margin-top: 1rem;">
+            <button id="reset-btn" class="btn danger full-width">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path><line x1="10" y1="11" x2="10" y2="17"></line><line x1="14" y1="11" x2="14" y2="17"></line></svg>
+              Delete List / Reset System
+            </button>
+          </div>
+        </div>
+      </aside>
+
+      <section class="main-content">
+        <div class="card alerts-card">
+          <div class="card-header">
+            <h2>Live Alerts</h2>
+            <span class="badge" id="alert-count">0 matches</span>
+          </div>
+          <div class="table-container">
+            <table id="alerts-table">
+              <thead>
+                <tr>
+                  <th>Timestamp</th>
+                  <th>File</th>
+                  <th>Pattern</th>
+                  <th>Match Context</th>
+                </tr>
+              </thead>
+              <tbody id="alerts-body">
+                <!-- Alerts will be injected here -->
+                <tr class="empty-state" id="empty-state">
+                  <td colspan="4">No alerts detected yet. Start the watcher and wait for logs.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js?v=2"></script>
+</body>
+</html>
