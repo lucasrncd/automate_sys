@@ -102,7 +102,14 @@ function processFile(filePath) {
           const match = line.match(regex);
           if (match) {
             console.log(`[Watcher] MATCH FOUND for ${regex.source} in line: ${line}`);
-            const timestamp = new Date().toISOString();
+            const now = new Date();
+            const pad = n => String(n).padStart(2, '0');
+            const ms = String(now.getMilliseconds()).padStart(3, '0');
+            const tz = -now.getTimezoneOffset();
+            const tzSign = tz >= 0 ? '+' : '-';
+            const tzH = pad(Math.floor(Math.abs(tz) / 60));
+            const tzM = pad(Math.abs(tz) % 60);
+            const timestamp = `${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}T${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}.${ms}${tzSign}${tzH}:${tzM}`;
             const filename = path.basename(filePath);
             const matchValue = match[0]; // Or capture groups
             
